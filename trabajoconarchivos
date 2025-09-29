@@ -1,0 +1,38 @@
+// Archivo: Main.java
+// Paquete principal del programa
+// Este programa crea un archivo de texto, escribe notas personales,
+// luego lee el archivo y muestra cada nota en consola.
+
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) {
+        // Nombre del archivo de texto
+        String nombreArchivo = "mis_notas.txt";
+
+        // ESCRITURA DE ARCHIVO
+        try (FileWriter fw = new FileWriter(nombreArchivo);
+             PrintWriter pw = new PrintWriter(fw)) {
+
+            // Escribimos 3 líneas de notas personales
+            pw.println("Hoy aprendí a trabajar con archivos en Java.");
+            pw.println("Me gusta usar FileWriter y PrintWriter para escribir.");
+            pw.println("También puedo leer archivos con BufferedReader.");
+            
+            System.out.println("Notas escritas correctamente en el archivo.");
+
+        } catch (IOException e) {
+            System.out.println("Error al escribir en el archivo: " + e.getMessage());
+        }
+
+        // LECTURA DE ARCHIVO
+        try (BufferedReader br = new BufferedReader(new FileReader(nombreArchivo))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                System.out.println("Nota: " + linea);
+            }
+        } catch (IOException e) {
+            System.out.println("Error al leer el archivo: " + e.getMessage());
+        }
+    }
+} 
